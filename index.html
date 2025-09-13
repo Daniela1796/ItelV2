@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITEL Dashboard</title>
+    <link href="styles.css" rel="stylesheet" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Barra superior -->
+    <header class="topbar">
+      <button id="toggleMenu" class="menu-btn" aria-label="Abrir menú">
+        ☰
+      </button>
+      <h1 class="logo">ITEL</h1>
+      <input
+        type="text"
+        placeholder="Buscar..."
+        class="search-bar"
+        aria-label="Buscar"
+      />
+      <nav class="top-actions">
+        <button class="icon-btn">
+          <i class="fa fa-bell"></i> Notificaciones <span class="badge">2</span>
+        </button>
+        <button class="icon-btn">
+          <i class="fa fa-envelope"></i> Mensajes <span class="badge">3</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="profile">
+          <div class="profile-icon"><i class="fa fa-user-graduate"></i></div>
+          <div>
+            <strong>María González</strong><br />
+            <span>Sistemas - Nocturno</span>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li class="active"><i class="fa fa-book"></i> Mis Materias</li>
+            <li><i class="fa fa-calendar"></i> Horarios</li>
+            <li><i class="fa fa-graduation-cap"></i> Prácticas</li>
+            <li><i class="fa fa-file"></i> Certificados</li>
+            <li><i class="fa fa-cog"></i> Configuración</li>
+          </ul>
+        </nav>
+        <button id="closeSidebar" class="close-btn">Cerrar menú</button>
+      </aside>
+      <div id="overlay" class="overlay"></div>
+
+      <!-- Contenido principal -->
+      <main class="dashboard">
+        <section class="cards">
+          <div class="card">
+            <h3><i class="fa fa-calendar"></i> Próxima clase</h3>
+            <p>Matemáticas II - Hoy 18:00</p>
+            <button>Ver horario</button>
+          </div>
+          <div class="card">
+            <h3><i class="fa fa-bell"></i> Notificaciones</h3>
+            <ul>
+              <li>Nuevo documento disponible</li>
+              <li>¡Tienes una nueva calificación!</li>
+            </ul>
+            <button>Ver todas</button>
+          </div>
+          <div class="card">
+            <h3><i class="fa fa-book"></i> Materias</h3>
+            <p>Tienes 5 materias inscritas.</p>
+            <button>Entrar</button>
+          </div>
+          <div class="card">
+            <h3><i class="fa fa-file"></i> Certificados</h3>
+            <p>2 certificados disponibles</p>
+            <button>Descargar</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Script para abrir/cerrar menú
+      // Elementos principales
+      const toggleMenu = document.getElementById("toggleMenu");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const closeSidebar = document.getElementById("closeSidebar");
+
+      // Función para abrir sidebar
+      function openSidebar() {
+        sidebar.classList.add("active");
+        overlay.classList.add("active");
+        toggleMenu.setAttribute("aria-expanded", "true");
+      }
+
+      // Función para cerrar sidebar
+      function closeMenu() {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("active");
+        toggleMenu.setAttribute("aria-expanded", "false");
+      }
+
+      // Eventos
+      toggleMenu.addEventListener("click", openSidebar);
+      closeSidebar.addEventListener("click", closeMenu);
+      overlay.addEventListener("click", closeMenu);
+
+      // Opcional: cerrar con tecla Esc
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar.classList.contains("active")) {
+          closeMenu();
+        }
+      });
+    </script>
+  </body>
+</html>
